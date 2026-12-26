@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="APEX MARKETS — financial market overview, education, news and technical analysis for forex, gold, stocks and crypto.">
+<meta name="theme-color" content="#08111f">
+<title>APEX MARKETS | Global Financial Intelligence</title>
+<style>
+:root{--bg:#07101c;--panel:#0d1a2b;--panel2:#102137;--line:#20334a;--text:#edf4ff;--muted:#91a4bd;--blue:#54b9ff;--gold:#f5c15c;--green:#39d6a0;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#122640 0,#07101c 55%);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:#07101ceF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0}.brand{font-size:21px;font-weight:900;letter-spacing:1.4px}.brand span{color:var(--gold)}.navlinks{display:flex;gap:18px;color:var(--muted);font-size:13px}.navlinks a:hover{color:var(--blue)}
+.hero{padding:48px 0 26px;display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:center}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.04;margin:12px 0}.hero h1 em{font-style:normal;color:var(--blue)}.hero p{color:var(--muted);max-width:610px;line-height:1.65}.btn{display:inline-block;background:var(--blue);color:#06111d;font-weight:800;padding:12px 17px;border-radius:9px;margin-top:10px}.hero-card{background:linear-gradient(145deg,#132944,#0b1728);border:1px solid var(--line);border-radius:17px;padding:22px}.hero-card small{color:var(--muted)}.hero-card h2{margin:8px 0;font-size:26px}.market-status{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0;font-size:14px}.positive{color:var(--green)}.negative{color:var(--red)}
+.ticker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 30px}.tile,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.tile .name{font-size:12px;color:var(--muted)}.tile .price{font-size:22px;font-weight:800;margin:8px 0}.tile .change{font-size:12px;color:var(--green)}
+section{padding:18px 0 28px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:15px}.section-head h2{margin:0;font-size:24px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.panel h3{margin:0 0 10px}.panel p{color:var(--muted);line-height:1.55;font-size:14px}.tag{font-size:10px;color:var(--gold);letter-spacing:1px;font-weight:800}.chart{height:200px;background:linear-gradient(180deg,#0a1929,#091421);border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-top:12px}.chart svg{width:100%;height:100%}.ad{border:1px dashed #40516a;border-radius:12px;min-height:92px;display:flex;align-items:center;justify-content:center;color:#6f829b;font-size:12px;letter-spacing:1px;margin:18px 0}
+.news-item{padding:13px 0;border-top:1px solid var(--line)}.news-item:first-of-type{border-top:0}.news-item b{display:block;margin:6px 0}.news-item small{color:var(--muted)}
+.guides a{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:#c5d7ee}.guides a:last-child{border:0}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12px;line-height:1.6}.footerlinks{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0}
+@media(max-width:760px){.nav{align-items:flex-start;flex-direction:column}.navlinks{width:100%;overflow:auto;white-space:nowrap;padding-bottom:3px}.hero{grid-template-columns:1fr;padding-top:30px}.ticker{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column;gap:7px}.hero-card{margin-top:3px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#">APEX <span>MARKETS</span></a>
+<nav class="navlinks"><a href="#markets">Markets</a><a href="#analysis">Analysis</a><a href="#news">News</a><a href="#calendar">Calendar</a><a href="#learn">Learn</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<div><div class="eyebrow">GLOBAL FINANCIAL INTELLIGENCE</div><h1>See the markets.<br><em>Understand the move.</em></h1><p>Your daily hub for market prices, financial headlines, chart insights and trading education — built to make complex markets easier to follow.</p><a class="btn" href="#markets">Explore markets ↗</a></div>
+<div class="hero-card"><small>APEX MARKET PULSE</small><h2>Stay informed.<br>Trade with context.</h2><p>Track major assets, key levels and the events moving global markets.</p><div class="market-status"><span>Market overview</span><b class="positive">● Dashboard</b></div><div class="market-status"><span>Data mode</span><b>Sample display</b></div><div class="market-status"><span>Updated</span><b id="clock">—</b></div></div>
+</div>
+<div class="ticker" id="markets">
+<div class="tile"><div class="name">EUR / USD</div><div class="price">1.0842</div><div class="change">+0.18% ▲</div></div>
+<div class="tile"><div class="name">GOLD (XAU / USD)</div><div class="price">$2,642.80</div><div class="change">+0.42% ▲</div></div>
+<div class="tile"><div class="name">S&P 500</div><div class="price">6,028.15</div><div class="change">+0.31% ▲</div></div>
+<div class="tile"><div class="name">BITCOIN</div><div class="price">$96,420</div><div class="change negative">−0.26% ▼</div></div>
+</div>
+<div class="ad">ADVERTISEMENT SPACE · Add approved AdSense code here later</div>
+<section id="analysis"><div class="section-head"><div><h2>Market intelligence</h2><p>Chart context and educational scenarios — not financial advice.</p></div></div>
+<div class="grid3">
+<article class="panel"><span class="tag">TECHNICAL SNAPSHOT</span><h3>Gold · XAU/USD</h3><p>Illustrative trend view: price is near a recent range high. Watch for a confirmed breakout or rejection before drawing a directional conclusion.</p><div class="chart"><svg viewBox="0 0 320 200" preserveAspectRatio="none"><g stroke="#20334a" stroke-width="1"><path d="M0 40H320M0 80H320M0 120H320M0 160H320"/></g><polyline fill="none" stroke="#54b9ff" stroke-width="3" points="0,155 20,140 40,148 60,110 80,124 100,95 120,106 140,75 160,88 180,65 200,82 220,45 240,60 260,35 280,48 300,20 320,32"/></svg></div></article>
+<article class="panel"><span class="tag">MARKET STRUCTURE</span><h3>Trend, levels & momentum</h3><p>Look for higher highs and higher lows in an uptrend, or lower highs and lower lows in a downtrend. Key levels matter most when price reacts to them.</p><p><b style="color:var(--gold)">Educational insight</b><br>Wait for candle close and confirmation; a breakout can fail.</p></article>
+<article class="panel" id="calendar"><span class="tag">ECONOMIC WATCH</span><h3>Events to follow</h3><p>Major scheduled releases can increase volatility across currencies, metals, indices and crypto.</p><div class="news-item"><small>WATCHLIST</small><b>Inflation data (CPI)</b><small>Check an official calendar for date, time and forecast.</small></div><div class="news-item"><small>WATCHLIST</small><b>Central bank rate decision</b><small>Review the official announcement and statement.</small></div><div class="news-item"><small>WATCHLIST</small><b>Employment report (NFP)</b><small>Verify release time in your local timezone.</small></div></article>
+</div></section>
+<section id="news"><div class="section-head"><div><h2>Latest market brief</h2><p>Starter editorial area — publish original, sourced updates here.</p></div></div>
+<div class="grid3"><article class="panel"><span class="tag">FOREX</span><h3>What moves the dollar?</h3><p>Interest-rate expectations, economic releases and risk sentiment can all influence the US dollar. Follow the data and compare market reactions.</p><small>APEX MARKETS · Educational brief</small></article><article class="panel"><span class="tag">COMMODITIES</span><h3>Gold and real yields</h3><p>Gold may respond to changes in real yields, currency strength and demand for defensive assets. Relationships can change with market conditions.</p><small>APEX MARKETS · Educational brief</small></article><article class="panel"><span class="tag">CRYPTO</span><h3>Volatility and liquidity</h3><p>Crypto markets can move quickly. Consider liquidity, spreads, news risk and position sizing before making decisions.</p><small>APEX MARKETS · Educational brief</small></article></div></section>
+<section id="learn"><div class="section-head"><div><h2>Trading knowledge</h2><p>Build your market understanding, one concept at a time.</p></div></div><div class="grid3"><article class="panel guides"><h3>Beginner guides</h3><a href="#learn">What is forex?</a><a href="#learn">Understanding candlesticks</a><a href="#learn">Support and resistance</a><a href="#learn">Risk management basics</a></article><article class="panel"><h3>Risk comes first</h3><p>No indicator predicts every market move. Use a plan, understand leverage and never risk money you cannot afford to lose.</p></article><article class="panel"><h3>About APEX</h3><p>APEX MARKETS is an independent financial information and education concept. Data, articles and analysis should be verified and clearly labeled before public launch.</p></article></div></section>
+<div class="ad">ADVERTISEMENT SPACE · Keep ads clearly labeled and policy compliant</div>
+</main>
+<footer><div class="wrap"><b>APEX MARKETS</b><div class="footerlinks"><a href="#learn">About</a><a href="#learn">Contact</a><a href="#learn">Privacy Policy</a><a href="#learn">Terms</a><a href="#learn">Risk Disclaimer</a></div><p>Market prices and chart values on this starter page are placeholders, not live quotes. Replace them with a licensed data source before publishing as real-time market information. Content is for educational and informational purposes only and is not investment advice. Trading involves risk.</p><p>© <span id="year"></span> APEX MARKETS</p></div></footer>
+<script>
+document.getElementById('clock').textContent=new Date().toLocaleString();
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
