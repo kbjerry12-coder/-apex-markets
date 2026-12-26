@@ -39,8 +39,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 <div class="tile"><div class="name">BITCOIN (BTC)</div><div class="price" id="btc">$—</div><div class="change neutral" id="btcChange">Loading quote…</div></div>
 <div class="tile"><div class="name">ETHEREUM (ETH)</div><div class="price" id="eth">$—</div><div class="change neutral" id="ethChange">Loading quote…</div></div>
 <div class="tile"><div class="name">EUR / USD</div><div class="price" id="eurusd">—</div><div class="change neutral">Reference exchange rate</div></div>
-<div class="tile"><div class="name">GOLD (XAU / USD)</div><div class="price">API ready</div><div class="change neutral">XAU/USD quote can be requested</div></div>
-</div><p class="notice">Data attribution: cryptocurrency pricing from CoinGecko public API; EUR/USD reference rate from Frankfurter. These are informational snapshots, not executable trading quotes. Gold and stock prices are not yet connected.</p>
+<div class="tile"><div class="name">GOLD (XAU / USD)</div><div class="price" id="gold">$—</div><div class="change neutral" id="goldChange">Loading quote…</div></div>
+</div><p class="notice">Market quotes are supplied by Twelve Data and may be delayed, limited, or unavailable depending on provider coverage and plan. These are informational snapshots, not executable trading quotes.</p>
 </section>
 <div class="ad">ADVERTISEMENT SPACE · Insert approved AdSense code after approval</div>
 <section id="analysis"><div class="section-head"><div><h2>Market intelligence</h2><p>Original educational commentary, not personalized investment advice.</p></div></div>
@@ -106,11 +106,13 @@ async function loadCrypto(){
  }
 }
 async function loadFx(){
- try{
-  const fx=await fetchQuote('EUR/USD');
-  document.getElementById('eurusd').textContent=Number(fx.price).toFixed(4);
- }catch(e){document.getElementById('eurusd').textContent='Unavailable';}
+ try{const fx=await fetchQuote('EUR/USD');document.getElementById('eurusd').textContent=Number(fx.price).toFixed(4);}
+ catch(e){document.getElementById('eurusd').textContent='Unavailable';}
 }
-document.getElementById('updatedAt').textContent=new Date().toLocaleString();document.getElementById('year').textContent=new Date().getFullYear();loadCrypto();loadFx();setInterval(loadCrypto,60000);setInterval(loadFx,3600000);
+async function loadGold(){
+ try{const q=await fetchQuote('XAU/USD');document.getElementById('gold').textContent=money(Number(q.price));setChange('goldChange',typeof q.percent_change==='number'?q.percent_change:null);}
+ catch(e){document.getElementById('gold').textContent='Unavailable';document.getElementById('goldChange').textContent='Provider quote unavailable';}
+}
+document.getElementById('updatedAt').textContent=new Date().toLocaleString();document.getElementById('year').textContent=new Date().getFullYear();loadCrypto();loadFx();loadGold();setInterval(loadCrypto,60000);setInterval(loadFx,3600000);setInterval(loadGold,60000);
 </script>
 </body></html>
