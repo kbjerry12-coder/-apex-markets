@@ -1,20 +1,29 @@
-const ALLOWED = new Set([
-  "BTC/USD",
-  "ETH/USD",
-  "EUR/USD",
-  "XAU/USD",
-  "AAPL",
-  "MSFT",
-  "NVDA",
-  "TSLA"
-]);
-
 exports.handler = async (event) => {
-  const symbol = String(
-    event.queryStringParameters?.symbol || ""
-  ).toUpperCase();
+  const API_KEY = process.env.TWELVE_DATA_API_KEY;
 
-  if (!ALLOWED.has(symbol)) {
+  const allowedSymbols = [
+    "BTC/USD",
+    "ETH/USD",
+    "EUR/USD",
+    "XAU/USD",
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "TSLA"
+  ];
+
+  const symbol = event.queryStringParameters?.symbol;
+
+  if (!API_KEY) {
+    return {
+      statusCode: 500,
+      body: JSON.stringify({
+        error: "Twelve Data API key is missing"
+      })
+    };
+  }
+
+  if (!allowedSymbols.includes(symbol)) {
     return {
       statusCode: 400,
       body: JSON.stringify({
@@ -23,37 +32,19 @@ exports.handler = async (event) => {
     };
   }
 
-  const apiKey = process.env.TWELVE_DATA_API_KEY;
-
-  if (!apiKey) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({
-        error: "Market data API key not configured"
-      })
-    };
-  }
-
   try {
-    const url = new URL(
-      "https://api.twelvedata.com/quote"
-    );
+    const url =
+      `https://api.twelvedata.com/quote?symbol=${encodeURIComponent(symbol)}&apikey=${API_KEY}`;
 
-    url.searchParams.set("symbol", symbol);
-    url.searchParams.set("apikey", apiKey);
-
-    const response = await fetch(url.toString());
+    const response = await fetch(url);
     const data = await response.json();
 
-    if (
-      !response.ok ||
-      data.status === "error" ||
-      !data.close
-    ) {
+    if (!response.ok || data.status === "error" || !data.close) {
       return {
         statusCode: 502,
         body: JSON.stringify({
-          error: data.message || "Quote unavailable"
+          error: data.message || "Market quote unavailable",
+          symbol
         })
       };
     }
@@ -67,20 +58,17 @@ exports.handler = async (event) => {
       body: JSON.stringify({
         symbol,
         price: Number(data.close),
-        percent_change:
-          data.percent_change == null
-            ? null
-            : Number(data.percent_change),
-        timestamp: data.timestamp || new Date().toISOString(),
+        percent_change: Number(data.percent_change || 0),
+        timestamp: data.datetime || new Date().toISOString(),
         source: "Twelve Data"
       })
     };
-
   } catch (error) {
     return {
-      statusCode: 502,
+      statusCode: 500,
       body: JSON.stringify({
-        error: "Market data request failed"
+        error: "Market data request failed",
+        details: error.message
       })
     };
   }
